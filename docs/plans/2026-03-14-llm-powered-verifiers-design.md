@@ -90,7 +90,7 @@ The decorator:
 ### VVUQ Integration
 
 On cache miss, after Ollama returns a verdict:
-- POST to `https://vvuq.dirkenglund.org/review/submit` with code + verifier context
+- POST to `$VVUQ_BASE/review/submit` with code + verifier context
 - If Ollama and VVUQ disagree → flag for human review (verdict.confidence = 0.5)
 - POST outcome to `/api/v1/patterns/{pattern_id}/feedback` (TP/FP/TN/FN)
 
@@ -174,7 +174,7 @@ def report_verifier_outcomes(request):
 - `pydantic-ai` (already installed system-wide)
 - `httpx` (already in use)
 - Ollama running on Mac Studio via Tailscale (Qwen3 235B)
-- VVUQ API at `https://vvuq.dirkenglund.org`
+- VVUQ API at `$VVUQ_BASE`
 
 ---
 
@@ -358,7 +358,7 @@ pytestmark = pytest.mark.skipif(
 async def test_detects_hardcoded_uri():
     """Agent should detect hardcoded Neo4j URIs."""
     bad_code = '''
-NEO4J_URI = "neo4j+s://675decc8.databases.neo4j.io"
+NEO4J_URI = "neo4j+s://xxxxxxxx.databases.neo4j.io"
 driver = AsyncGraphDatabase.driver(NEO4J_URI)
 '''
     verdict = await verify_code(
@@ -409,8 +409,8 @@ from pydantic_ai import Agent
 from .base import Verdict, file_hash
 
 # Check Ollama availability at import time
-OLLAMA_BASE = "http://gohymins-mac-studio.tail6e434.ts.net:11434"
-VVUQ_BASE = "https://vvuq.dirkenglund.org"
+OLLAMA_BASE = os.getenv("OLLAMA_BASE", "http://localhost:11434")
+VVUQ_BASE = os.getenv("VVUQ_BASE", "https://vvuq.example.com")
 
 try:
     _resp = httpx.get(f"{OLLAMA_BASE}/api/tags", timeout=3.0)
@@ -1163,5 +1163,5 @@ Expected: All tests pass instantly (cache hits, no LLM calls)
 **Step 3: Verify VVUQ feedback was posted**
 
 ```bash
-curl -s https://vvuq.dirkenglund.org/api/v1/patterns/quality_no_raw_text_fallback | python -m json.tool
+curl -s $VVUQ_BASE/api/v1/patterns/quality_no_raw_text_fallback | python -m json.tool
 ```
