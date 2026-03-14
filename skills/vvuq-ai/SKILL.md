@@ -1,6 +1,6 @@
 ---
 name: vvuq-ai
-description: Verify a document (scientific paper, engineering spec, patent) for mathematical accuracy, physics correctness, and standards compliance using vvuq.dirkenglund.org. Use when a user uploads or pastes a document and asks to verify, check, or audit it.
+description: Verify a document (scientific paper, engineering spec, patent) for mathematical accuracy, physics correctness, and standards compliance using $VVUQ_BASE. Use when a user uploads or pastes a document and asks to verify, check, or audit it.
 metadata:
   {
     "openclaw": { "emoji": "🔬", "requires": { "anyBins": ["python3"] } },
@@ -9,7 +9,7 @@ metadata:
 
 # vvuq-ai: Document Verification Assistant
 
-Verifies scientific and engineering documents against the VVUQ (Validation, Verification & Uncertainty Quantification) knowledge base at `vvuq.dirkenglund.org`.
+Verifies scientific and engineering documents against the VVUQ (Validation, Verification & Uncertainty Quantification) knowledge base at `$VVUQ_BASE`.
 
 ## When to Use
 
@@ -24,8 +24,8 @@ Invoke this skill when the user:
 ```python
 from vvuq_ai.pipeline import VVUQPipeline
 
-VVUQ_BASE = "https://vvuq.dirkenglund.org"
-VVUQ_KEY = "vvuq_e0ydSFq4eI92graKsSqJFsqRhJX61c_ZOwMyOBAsjSM"
+VVUQ_BASE = os.getenv("VVUQ_BASE", "https://vvuq.example.com")
+VVUQ_KEY = os.getenv("VVUQ_API_KEY")
 
 pipeline = VVUQPipeline(base_url=VVUQ_BASE, api_key=VVUQ_KEY)
 result = pipeline.run(document_text)

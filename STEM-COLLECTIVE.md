@@ -264,7 +264,7 @@ python -m seac.worker --agent photonics-expert --poll-interval 60
 - [mcp-marketplace](https://github.com/dirkenglund/mcp-marketplace) - Goldstein marketplace
 - [fleet-dashboard](https://github.com/dirkenglund/fleet-dashboard) - Fleet monitoring
 - [OpenClaw](./README.md) - Personal AI assistant with Discord
-- [Neo4j Marketplace DB](neo4j+s://675decc8.databases.neo4j.io) - Agent registry
+- Neo4j Marketplace DB (set via `NEO4J_MARKETPLACE_URI` env var) - Agent registry
 
 ---
 
